@@ -153,7 +153,9 @@ canvas.embers{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer
 .mini .rv i{width:8px;height:8px;border-radius:50%}
 .mini .rv small{margin-left:auto;font-size:10px;color:var(--sub)}
 .mini p{font-size:12px;line-height:1.75;color:rgba(246,234,216,.8)}
-#revW{grid-column:1/3}#ruleW{grid-column:3/5}
+#revW{grid-column:1/5;height:auto}#ruleW{grid-column:1/3}#quoteW{grid-column:3/5!important;display:flex;flex-direction:column;justify-content:center;height:178px}
+.rg{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid rgba(240,196,130,.1);font-size:13px}.rg:first-of-type{border:0}
+.rg b{flex:none;width:54px;font-family:var(--serif);font-weight:600;font-size:13px}.rg span{color:#fff3e2;line-height:1.6}.rg small{display:block;font-size:10px;color:var(--sub)}
 #quoteW{grid-column:1/5;padding:18px;text-align:center}
 #quoteW b{display:block;font-family:var(--serif);font-size:16px;color:#fff3e2;letter-spacing:3px}
 #quoteW small{display:block;margin-top:8px;font-size:11px;color:var(--gold);letter-spacing:2px}
@@ -380,9 +382,9 @@ canvas.embers{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer
 
   <div id="home2">
     <div id="cardW" class="glass press" data-open="pgAlbum"><div class="lb"><b>冠名卡</b><small>动态 1 · 审核官 3 · 更多虚位以待</small></div><span class="pl">▶ 去相册看</span></div>
-    <div id="revW" class="glass mini press"><h5>审核官</h5><div class="rv"><i style="background:#e0b25a;box-shadow:0 0 6px #e0b25a"></i>南意<small>坐镇中</small></div><div class="rv"><i style="background:#7d8cff;box-shadow:0 0 6px #7d8cff"></i>清墨<small>坐镇中</small></div><div class="rv"><i style="background:#a8d46f;box-shadow:0 0 6px #a8d46f"></i>忱<small>坐镇中</small></div></div>
+    <div id="revW" class="glass mini press"><h5>审核官</h5><div id="revList"></div></div>
     <div id="ruleW" class="glass mini press" data-open="pgAbout"><h5>留灯守则</h5><p>不越界，不冷落<br>说好的时间准时上线<br>你的话只留在灯下<br>有事随时找团长</p></div>
-    <div id="quoteW" class="glass"><b>今夜也有人，在等你上线。</b><small>LIUDENG CLUB · SINCE 2026.12.11</small></div>
+    <div id="quoteW" class="glass"><b>今夜也有人，<br>在等你上线。</b><small>LIUDENG CLUB · SINCE 2026.12.11</small></div>
   </div>
   </div></div>
   <div id="dots"><i class="on" data-p="0"></i><i data-p="1"></i></div>
@@ -447,14 +449,26 @@ canvas.embers{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer
    ★ 可修改区 ★  （用记事本 / VS Code 打开本文件，改这里的文字即可）
    ===================================================================== */
 
-/* 1. 陪玩名单（示例名字，换成你们团里真实的陪玩） */
+/* 1. 陪玩名单（清空 = 页面显示「首批守灯人招募中」） */
 var COMPANIONS = [
-  {name:"星烛", tag:"温柔系 · 夜聊陪伴", line:"你说，我听。今晚不用一个人。", good:"夜聊、树洞、跑图", time:"晚上 9 点后", online:true},
-  {name:"晚枝", tag:"技术系 · 收集大佬", line:"季节蜡烛、先祖、斗篷，带你一次跑完。", good:"跑图收集、季节任务", time:"下午 / 晚上", online:true},
-  {name:"小满", tag:"元气系 · 话很多", line:"出发出发！今天去哪儿拍照？", good:"合照打卡、遛圈飞行", time:"周末全天", online:false},
-  {name:"鹿鸣", tag:"安静系 · 演奏陪听", line:"给你弹一首，坐着听就好。", good:"演奏、挂机陪伴", time:"深夜", online:true},
-  {name:"拾月", tag:"新人引路 · 耐心", line:"第一次来？别怕，跟紧我。", good:"新人带路、认图", time:"晚上 8 点后", online:false},
-  {name:"雾川", tag:"沉稳系 · 情绪陪伴", line:"不想说话也没关系，我陪你看雨。", good:"情绪陪伴、雨林听雨", time:"凌晨档", online:true}
+  // 审核官也都是陪玩。line 是一句介绍，可以换成本人想说的话；online:false 会显示「今晚休息」
+  {name:"伴昼", tag:"团长 · 全技能审核官", line:"语聊、三恋、其他技能，想玩什么都能陪。", good:"语聊、三恋、其他技能", time:"找伴昼预约", online:true},
+  {name:"忱", tag:"高管 · 全技能审核官", line:"语聊、三恋、其他技能，想玩什么都能陪。", good:"语聊、三恋、其他技能", time:"找伴昼预约", online:true},
+  {name:"清墨", tag:"虐恋审核官", line:"虐恋 · 带你入戏，也带你出戏。", good:"虐恋", time:"找伴昼预约", online:true},
+  {name:"犹怜", tag:"虐恋审核官", line:"虐恋 · 带你入戏，也带你出戏。", good:"虐恋", time:"找伴昼预约", online:true},
+  {name:"庄随", tag:"病恋审核官", line:"病恋 · 偏执是戏，温柔是真。", good:"病恋", time:"找伴昼预约", online:true},
+  {name:"子十一", tag:"病恋审核官", line:"病恋 · 偏执是戏，温柔是真。", good:"病恋", time:"找伴昼预约", online:true},
+  {name:"羽生堂", tag:"病恋审核官", line:"病恋 · 偏执是戏，温柔是真。", good:"病恋", time:"找伴昼预约", online:true},
+  {name:"南意", tag:"虚恋审核官", line:"虚恋 · 一场刚刚好的心动。", good:"虚恋", time:"找伴昼预约", online:true},
+  {name:"北方", tag:"虚恋审核官", line:"虚恋 · 一场刚刚好的心动。", good:"虚恋", time:"找伴昼预约", online:true}
+];
+
+/* 1b. 审核官名单 */
+var REVIEWERS = [
+  {skill:"全技能", note:"语聊 · 三恋 · 其他技能", names:["伴昼（团长）","忱（高管）"], color:"#f0c482"},
+  {skill:"虐恋", names:["清墨","犹怜"], color:"#7d8cff"},
+  {skill:"病恋", names:["庄随","子十一","羽生堂"], color:"#d9647a"},
+  {skill:"虚恋", names:["南意","北方"], color:"#a8d46f"}
 ];
 
 /* 2. 相册里的冠名卡。想加新卡：把图片和本页面放在同一个文件夹，
@@ -553,6 +567,7 @@ function goPg(i){pgIdx=i;$("track").style.transform="translateX("+(-i*100)+"%)";
 /* 冠名卡轮播 */
 (function(){var w=$("cardW"),src=[A.poster,A.nanyi,A.qingmo,A.chen],els=[];src.forEach(function(s,i){var d=el("div","sl"+(i?"":" on"));d.style.backgroundImage="url("+s+")";w.insertBefore(d,w.firstChild);els.push(d)});
   var k=0;setInterval(function(){els[k].classList.remove("on");k=(k+1)%els.length;els[k].classList.add("on")},3500)})();
+$("revList").innerHTML=REVIEWERS.map(function(g){return '<div class="rg"><b style="color:'+g.color+'">'+esc(g.skill)+'</b><span>'+g.names.map(esc).join(" · ")+(g.note?'<small>'+esc(g.note)+'</small>':"")+'</span></div>'}).join("");
 $("revW").onclick=function(){if(moved)return;openPage("pgChat",function(){userSay("审核官是做什么的？");run("review")})};
 
 /* ---------- 消息推送 ---------- */
@@ -582,25 +597,32 @@ function setPick(i){curC=i;var c=COMPANIONS[i];if(viewed.indexOf(c.name)<0)viewe
   $("lampGlow").setAttribute("opacity",c.online?"1":"0");$("lampFlame").setAttribute("opacity",c.online?"1":".25")}
 function listSheet(){var h='<div class="grab"></div><h3>选择陪玩</h3>';COMPANIONS.forEach(function(c,i){h+='<div class="cp" data-i="'+i+'">'+avaHtml(c)+'<div><b>'+esc(c.name)+'</b><small>'+esc(c.tag)+'</small></div><span class="st"><span class="dot '+(c.online?"on":"off")+'"></span>'+(c.online?"在线":"休息")+'</span></div>'});
   openSheet(h);[].forEach.call($("sheetPn").querySelectorAll(".cp"),function(r){r.onclick=function(){setPick(+r.getAttribute("data-i"));closeSheet()}})}
-function detailSheet(i){var c=COMPANIONS[i];openSheet('<div class="grab"></div><div class="cd"><div class="top">'+avaHtml(c)+'<div><h2>'+esc(c.name)+'</h2><p><span class="dot '+(c.online?"on":"off")+'"></span>'+(c.online?"今晚灯亮着":"今晚休息")+' · 留灯守灯人</p></div></div><div class="quote">「'+esc(c.line)+'」</div><dl><dt>风格</dt><dd>'+esc(c.tag)+'</dd><dt>擅长</dt><dd>'+esc(c.good)+'</dd><dt>常在线</dt><dd>'+esc(c.time)+'</dd></dl><button class="btn" id="bookBtn">找团长伴昼约 '+esc(c.name)+'</button></div>');
+function detailSheet(i){var c=COMPANIONS[i];openSheet('<div class="grab"></div><div class="cd"><div class="top">'+avaHtml(c)+'<div><h2>'+esc(c.name)+'</h2><p><span class="dot '+(c.online?"on":"off")+'"></span>'+(c.online?"今晚灯亮着":"今晚休息")+' · 留灯守灯人</p></div></div><div class="quote">「'+esc(c.line)+'」</div><dl><dt>风格</dt><dd>'+esc(c.tag)+'</dd><dt>擅长</dt><dd>'+esc(c.good)+'</dd><dt>预约</dt><dd>'+esc(c.time)+'</dd></dl><button class="btn" id="bookBtn">'+(c.name=="伴昼"?"直接约伴昼":"找团长伴昼约 "+esc(c.name))+'</button></div>');
   $("bookBtn").onclick=function(){push("预约陪玩","想约："+c.name+"（"+c.tag+"）"+(viewed.length?"\n期间看过："+viewed.join("、"):""));closeSheet();goHome();openPage("pgChat",function(){userSay("我想约"+c.name);bookReply(c)})}}
-$("pickSel").onclick=listSheet;
-$("pickBody").onclick=function(){if(curC<0)listSheet();else detailSheet(curC)};
-$("pickRand").onclick=function(){var r=this;r.classList.remove("spin");void r.offsetWidth;r.classList.add("spin");var i;do{i=Math.floor(Math.random()*COMPANIONS.length)}while(i==curC&&COMPANIONS.length>1);setPick(i);toast("灯替你选了「"+COMPANIONS[i].name+"」",1500)};
+function recruitSheet(){openSheet('<div class="grab"></div><h3>选择陪玩</h3><div class="cd"><div class="quote">首批守灯人正在招募中。<br>灯还没挂满，位置先给你留着。</div><p style="font-size:13px;line-height:1.8;color:rgba(246,234,216,.75)">陪玩上线后会第一时间出现在这里。现在想找人陪，或者想成为第一批守灯人，都可以直接找团长伴昼。</p><button class="btn" id="rcJoin">我想成为守灯人</button><button class="btn" id="rcChat" style="margin-top:10px;background:rgba(255,160,60,.12);color:#ffe2b8;box-shadow:none;border:1px solid rgba(240,196,130,.4)">先和伴昼聊聊</button></div>');
+  $("rcJoin").onclick=function(){closeSheet();goHome();openPage("pgChat",function(){userSay("我想加入守灯人");run("join")})};
+  $("rcChat").onclick=function(){closeSheet();goHome();openPage("pgChat")}}
+var RECRUIT=!COMPANIONS.length;
+if(RECRUIT){$("pickName").textContent="招募中";$("pickTag").textContent="首批守灯人招募中";$("pickLine").textContent="灯还没挂满，位置先给你留着";$("pickSt").innerHTML='<span class="dot on"></span>即将挂灯';$("lampGlow").setAttribute("opacity","1");$("lampFlame").setAttribute("opacity","1")}
+$("pickSel").onclick=function(){RECRUIT?recruitSheet():listSheet()};
+$("pickBody").onclick=function(){if(RECRUIT)recruitSheet();else if(curC<0)listSheet();else detailSheet(curC)};
+$("pickRand").onclick=function(){if(RECRUIT){toast("首批守灯人招募中，敬请期待 🕯️",1800);return}var r=this;r.classList.remove("spin");void r.offsetWidth;r.classList.add("spin");var i;do{i=Math.floor(Math.random()*COMPANIONS.length)}while(i==curC&&COMPANIONS.length>1);setPick(i);toast("灯替你选了「"+COMPANIONS[i].name+"」",1500)};
 function openSheet(h){$("sheetPn").innerHTML=h;$("sheet").classList.add("open")}
 function closeSheet(){$("sheet").classList.remove("open")}
 $("sheet").onclick=function(e){if(e.target==this)closeSheet()};
 
 /* ---------- 微信对话 ---------- */
 var IMG_CARD=function(title,desc,thumb,act,foot){return {type:"card",title:title,desc:desc,thumb:thumb,act:act,foot:foot||"留灯 · 小卡片"}};
+var RECRUIT_WHO=!COMPANIONS.length?["说实话，首批守灯人还在招募中 🕯️","我和审核官们正一个个面谈，宁缺毋滥。","陪玩一上线，桌面的「选择陪玩」里就能看到每个人的风格。","在那之前想找人陪，直接跟我说你的喜好，我先帮你安排。"]:null;
+var RECRUIT_HOW=!COMPANIONS.length?["现在首批守灯人还在招募中，等陪玩上线，流程是这样的：","① 在桌面的「选择陪玩」里挑一个合眼缘的\n② 来找我报名字，说说想玩什么、什么时候有空\n③ 我帮你对好时间，到点就有人上线接你","等不及的话，在下面留个微信号，我先加你。"]:null;
 var MENU=[["留灯是什么地方？","about"],["你们都陪玩些什么？","service"],["怎么找人陪我？","how"],["陪玩都有谁？","who"],["审核官是做什么的？","review"],["冠名卡是什么？","namecard"],["我想加入你们","join"],["只是睡不着，想聊聊","night"]];
 var N={
  start:{say:["还没睡呀？","我是伴昼，留灯的团长。","看你在门口站了好一会儿了，进来坐坐吧，灯一直给你留着 🕯️"],opts:MENU.slice(0,4).concat([MENU[6],MENU[7]])},
  about:{say:["留灯是一个光遇陪玩团。","名字的意思很简单：天冷了，夜深了，总会有一盏灯为你而留。",{type:"img",src:"banner"},"不管你几点上线，一个人跑图也好，想找人说说话也好，这里都有人等你。","团里每一个人，都是我一个个聊过、审核过才留下来的，放心交给我们。"],opts:[["审核？怎么审核的","review"],["陪玩都有谁？","who"],["有什么规矩吗","rules"]]},
  service:{say:["光遇里你想做的事，基本都能陪～","跑图收集、季节任务、带新人认路、遛圈飞行、合照打卡、演奏陪听、挂机夜聊……","也有人只是想有人陪着，在雨林听一会儿雨。这样也可以。","我们不赶时间，一切按你的节奏来。"],opts:[["怎么找人陪我？","how"],["陪玩都有谁？","who"],["有什么规矩吗","rules"]]},
- how:{say:["很简单，三步：","① 在桌面的「选择陪玩」里看看大家，挑一个合眼缘的\n② 来找我或客服报名字，说说想玩什么、什么时候有空\n③ 我们帮你对好时间，到点就有人上线接你","拿不准选谁也没关系，跟我说说你的喜好，我帮你挑。",IMG_CARD("选择陪玩","看看今晚谁的灯亮着","avatar","pick")],opts:[["陪玩都有谁？","who"],["有什么规矩吗","rules"],["好，我去看看","bye_pick"]]},
- who:{say:["团里每盏灯都不一样～","有话很多、能陪你聊一整晚的；有安安静静带你跑图的；也有技术很好的收集大佬。","桌面右下角那个「选择陪玩」，点开就能看到每个人的风格。","不知道挑谁的话，按一下旁边的 ↻，让灯替你选。",IMG_CARD("选择陪玩","今晚在线的守灯人都在这里","avatar","pick")],opts:[["审核官是做什么的？","review"],["怎么找人陪我？","how"],["冠名卡是什么？","namecard"]]},
- review:{say:["审核官是团里专门把关的人。","每个想加入留灯的守灯人，都要先过审核官这一关：聊天、试玩，看人品，也看耐心。","现在坐镇的有南意、清墨、忱三位，风格各不相同。","三位的审核官卡都放在相册里了，你去看看，挺好看的。",IMG_CARD("审核官卡 · 三张","南意 / 清墨 / 忱","nanyi","album","留灯 · 相册")],opts:[["冠名卡是什么？","namecard"],["审核难吗？","hard"],["我想加入你们","join"]]},
+ how:{say:RECRUIT_HOW||["很简单，三步：","① 在桌面的「选择陪玩」里看看大家，挑一个合眼缘的\n② 来找我或客服报名字，说说想玩什么、什么时候有空\n③ 我们帮你对好时间，到点就有人上线接你","拿不准选谁也没关系，跟我说说你的喜好，我帮你挑。",IMG_CARD("选择陪玩","看看今晚谁的灯亮着","avatar","pick")],opts:[["陪玩都有谁？","who"],["有什么规矩吗","rules"],["好，我去看看","bye_pick"]]},
+ who:{say:RECRUIT_WHO||["现在团里的陪玩，就是这九位审核官～","我和忱什么都能陪，语聊、三恋、其他技能都行。\n想玩虐恋，找清墨、犹怜\n病恋，找庄随、子十一、羽生堂\n虚恋，找南意、北方","桌面右下角的「选择陪玩」点开，就能看到每个人。","不知道挑谁的话，按旁边的 ↻，让灯替你选。",IMG_CARD("选择陪玩","今晚在线的守灯人都在这里","avatar","pick")],opts:[["审核官是做什么的？","review"],["怎么找人陪我？","how"],["冠名卡是什么？","namecard"]]},
+ review:{say:["审核官是团里专门把关的人。","每个想加入留灯的守灯人，都要先过审核官这一关：聊天、试玩，看人品，也看耐心。","现在一共九位审核官：","我和忱审核所有技能，语聊、三恋和其他技能都归我们俩。\n虐恋：清墨、犹怜\n病恋：庄随、子十一、羽生堂\n虚恋：南意、北方","南意、清墨、忱的审核官卡已经放进相册了，其他几位的卡还在做，你先去看看。",IMG_CARD("审核官卡 · 三张","南意 / 清墨 / 忱","nanyi","album","留灯 · 相册")],opts:[["冠名卡是什么？","namecard"],["审核难吗？","hard"],["我想加入你们","join"]]},
  namecard:{say:["冠名卡是我们给团里的人、也给重要的人做的专属卡片。","每一张都是美工一点点做出来的，有静态的，也有会动的。","最近做的是一张圣诞特别卡，动态版在相册里，记得开声音看。",IMG_CARD("动态冠名卡 · 圣诞特别","Merry Christmas · LIUDENG CLUB","poster","album","留灯 · 相册"),"后面还会一张张补上，相册里已经给大家留好位置了。"],opts:[["我也想要一张","wantcard"],["陪玩都有谁？","who"],["换个话题","menu"]]},
  wantcard:{say:["哈哈可以呀～","直接在这里留言，或者私信我，我帮你对接美工，聊聊你想要什么样子的。"],opts:[]},
  join:{say:["欢迎呀！","我们管自己叫「守灯人」，就是替别人把灯留着的人。","加入的流程是这样的：\n① 先找我报名\n② 和审核官聊一聊、试玩一局\n③ 通过之后，正式挂灯","技术不用多好，我最看重的是耐心、靠谱，还有愿意好好对待每一个来找你的人。","想好了就在这里跟我说「报名」，我看到就回你。"],opts:[["审核难吗？","hard"],["有什么规矩吗","rules"],["报名","signup"]]},
@@ -634,7 +656,7 @@ function botSay(list,done){busy=true;setOpts(null);var i=0;
     $("chatSub").textContent="对方正在输入…";$("chatList").appendChild(tp);scrollChat();
     setTimeout(function(){tp.remove();addMsg(m,false);setTimeout(next,550+Math.random()*500)},Math.min(4300,1050+len*105+Math.random()*400))})()}
 function run(k){var n=N[k]||N.menu;setTimeout(function(){botSay(n.say,function(){var o=n.opts&&n.opts.length?n.opts.slice():[];if(k!="menu")o.push(["还想问别的","menu"]);setOpts(o);if(n.act)setTimeout(function(){doAct(n.act)},700)})},350)}
-function bookReply(c){var m=c.online?[c.name+"呀，好眼光 ✨","TA今晚灯亮着，我这就去问问什么时候方便。","你先说说想玩什么？跑图、收集、聊聊天，还是谈一场恋爱？我一起转告。","方便的话在下面留个微信号，我直接加你。"]:[c.name+"今晚休息，没在线。","我先帮你记下，TA一上线我就跟TA说。","或者我帮你看看今晚其他亮着灯的？"];
+function bookReply(c){var m=c.name=="伴昼"?["约我呀？好～","说说想玩什么：语聊、三恋，还是别的？","在下面留个微信号，我直接加你。"]:c.online?[c.name+"呀，好眼光 ✨","TA今晚灯亮着，我这就去问问什么时候方便。","你先说说想玩什么？跑图、收集、聊聊天，还是谈一场恋爱？我一起转告。","方便的话在下面留个微信号，我直接加你。"]:[c.name+"今晚休息，没在线。","我先帮你记下，TA一上线我就跟TA说。","或者我帮你看看今晚其他亮着灯的？"];
   setTimeout(function(){botSay(m,function(){setOpts([["跑图收集","service"],["就想聊聊天","night"],["谈一场恋爱","love"],["看看其他陪玩","bye_pick"],["还想问别的","menu"]])})},350)}
 function enterChat(after){$("badge").style.display="none";if(!chatStarted){chatStarted=true;$("chatList").appendChild(el("div","sys",now()));runThen("start",after)}else if(after){var w=function(){if(busy)return setTimeout(w,300);after()};setTimeout(w,400)}}
 function runThen(k,after){if(!after)return run(k);var n=N[k];setTimeout(function(){botSay(n.say.slice(0,2),after)},350)}
