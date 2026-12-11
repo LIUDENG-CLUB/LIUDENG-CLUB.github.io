@@ -626,9 +626,9 @@ var N={
  who:{say:RECRUIT_WHO||["现在团里的陪玩，就是这九位审核官～","我和忱什么都能陪，语聊、三恋、其他技能都行。\n想玩虐恋，找清墨、犹怜\n病恋，找庄随、子十一、羽生堂\n虚恋，找南意、北方","桌面右下角的「选择陪玩」点开，就能看到每个人。","不知道挑谁的话，按旁边的 ↻，让灯替你选。",IMG_CARD("选择陪玩","今晚在线的守灯人都在这里","avatar","pick")],opts:[["审核官是做什么的？","review"],["怎么找人陪我？","how"],["冠名卡是什么？","namecard"]]},
  review:{say:["审核官是团里专门把关的人。","每个想加入留灯的守灯人，都要先过审核官这一关：聊天、试玩，看人品，也看耐心。","现在一共九位审核官：","我和忱审核所有技能，语聊、三恋和其他技能都归我们俩。\n虐恋：清墨、犹怜\n病恋：庄随、子十一、羽生堂\n虚恋：南意、北方","南意、清墨、忱的审核官卡已经放进相册了，其他几位的卡还在做，你先去看看。",IMG_CARD("审核官卡 · 三张","南意 / 清墨 / 忱","nanyi","album","留灯 · 相册")],opts:[["冠名卡是什么？","namecard"],["审核难吗？","hard"],["我想加入你们","join"]]},
  namecard:{say:["冠名卡是我们给团里的人、也给重要的人做的专属卡片。","每一张都是美工一点点做出来的：食欲、迷失、观音、深海、铃兰，还有季节限定的夏花。","团里还有几种专属卡：老板的「珍宝」，每月业绩第一的头牌卡「星星」，派单卡「眼泪」，还有接到有效单后私人定制的自介卡。","圣诞那张「圣诞快乐我的挚爱」有动态版，记得开声音看。",IMG_CARD("留灯冠名卡 · 17 张","食欲 / 迷失 / 观音 / 深海 / 铃兰…","poster","album","留灯 · 相册"),"后面还会一张张补上，相册里给大家留好了位置。"],opts:[["我也想要一张","wantcard"],["陪玩都有谁？","who"],["换个话题","menu"]]},
- wantcard:{say:["哈哈可以呀～","直接在这里留言，或者私信我，我帮你对接美工，聊聊你想要什么样子的。"],opts:[]},
+ wantcard:{say:["哈哈可以呀～","在下面留个微信号，我加你，帮你对接美工，聊聊你想要什么样子的。"],opts:[]},
  join:{say:["欢迎呀！","我们管自己叫「守灯人」，就是替别人把灯留着的人。","加入的流程是这样的：\n① 先找我报名\n② 和审核官聊一聊、试玩一局\n③ 通过之后，正式挂灯","技术不用多好，我最看重的是耐心、靠谱，还有愿意好好对待每一个来找你的人。","想好了就在这里跟我说「报名」，我看到就回你。"],opts:[["审核难吗？","hard"],["有什么规矩吗","rules"],["报名","signup"]]},
- signup:{say:["收到！已经帮你记下啦 ✍️","我这边空了就来找你，先去相册看看审核官们吧，提前认识一下～",IMG_CARD("审核官卡","南意 / 清墨 / 忱","qingmo","album","留灯 · 相册")],opts:[]},
+ signup:{say:["收到！已经帮你记下啦 ✍️","在下面留个微信号，我看到就加你，带你去见审核官。","等的时候可以先去相册看看审核官们，提前认识一下～",IMG_CARD("审核官卡","南意 / 清墨 / 忱","qingmo","album","留灯 · 相册")],opts:[]},
  hard:{say:["不难，审核官不会故意为难人。","就是看看你是不是真心想做这件事。","真心的话，聊几句都看得出来。"],opts:[["我想加入你们","join"],["有什么规矩吗","rules"]]},
  rules:{say:["规矩不多，但每一条都要守：","· 尊重每一位客人，不越界，不冷落\n· 说好的时间准时上线，有事提前说\n· 你说的话只留在这盏灯下，不外传\n· 遇到任何不舒服，直接来找我，我来处理","在留灯，你永远可以找团长。"],opts:[["怎么找人陪我？","how"],["我想加入你们","join"]]},
  night:{say:["那就先别急着睡。","要不要听首歌？我在「音乐」里放了两首，都是我喜欢的。",IMG_CARD("伴昼的唱片架","恶魔的爱 · Time Machine","avatar","music","留灯 · 音乐"),"或者就在这儿跟我说说话，我在。"],opts:[["今天有点累","tired"],["好，我去听歌","bye_music"],["换个话题","menu"]]},
@@ -657,7 +657,8 @@ function botSay(list,done){busy=true;setOpts(null);var i=0;
     var m=list[i++],len=typeof m=="string"?m.length:12,tp=el("div","msg");tp.appendChild(el("div","ava bz","昼"));tp.appendChild(el("div","bub","<div class='typing'><i></i><i></i><i></i></div>"));tp.lastChild.style.padding="0";
     $("chatSub").textContent="对方正在输入…";$("chatList").appendChild(tp);scrollChat();
     setTimeout(function(){tp.remove();addMsg(m,false);setTimeout(next,550+Math.random()*500)},Math.min(4300,1050+len*105+Math.random()*400))})()}
-function run(k){var n=N[k]||N.menu;setTimeout(function(){botSay(n.say,function(){var o=n.opts&&n.opts.length?n.opts.slice():[];if(k!="menu")o.push(["还想问别的","menu"]);setOpts(o);if(n.act)setTimeout(function(){doAct(n.act)},700)})},350)}
+var PUSH_NODES={signup:"报名加入守灯人",join:"想加入守灯人",wantcard:"想要冠名卡",love:"想谈一场恋爱"};
+function run(k){var n=N[k]||N.menu;if(PUSH_NODES[k])push(PUSH_NODES[k],"游客在聊天里点了：「"+PUSH_NODES[k]+"」"+(viewed.length?"\n看过的陪玩："+viewed.join("、"):"")+"\n（游客留下微信号后会另外推送一条「留言」）");setTimeout(function(){botSay(n.say,function(){var o=n.opts&&n.opts.length?n.opts.slice():[];if(k!="menu")o.push(["还想问别的","menu"]);setOpts(o);if(n.act)setTimeout(function(){doAct(n.act)},700)})},350)}
 function bookReply(c){var m=c.name=="伴昼"?["约我呀？好～","说说想玩什么：语聊、三恋，还是别的？","在下面留个微信号，我直接加你。"]:c.online?[c.name+"呀，好眼光 ✨","TA今晚灯亮着，我这就去问问什么时候方便。","你先说说想玩什么？跑图、收集、聊聊天，还是谈一场恋爱？我一起转告。","方便的话在下面留个微信号，我直接加你。"]:[c.name+"今晚休息，没在线。","我先帮你记下，TA一上线我就跟TA说。","或者我帮你看看今晚其他亮着灯的？"];
   setTimeout(function(){botSay(m,function(){setOpts([["跑图收集","service"],["就想聊聊天","night"],["谈一场恋爱","love"],["看看其他陪玩","bye_pick"],["还想问别的","menu"]])})},350)}
 function enterChat(after){$("badge").style.display="none";if(!chatStarted){chatStarted=true;$("chatList").appendChild(el("div","sys",now()));runThen("start",after)}else if(after){var w=function(){if(busy)return setTimeout(w,300);after()};setTimeout(w,400)}}
