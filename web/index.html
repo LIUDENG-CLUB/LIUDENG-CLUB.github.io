@@ -125,6 +125,7 @@ footer small{display:block;font:11px/1.6 sans-serif;letter-spacing:3px;color:var
 #lb.on{display:flex}
 #lbS{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding:50px 10px 10px;min-height:0}
 #lbS img,#lbS video{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+#lbS.tall{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:50px 24px 10px}#lbS.tall img{max-height:none;width:100%;margin:0 auto}
 #lbC{padding:10px 20px calc(16px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:#ffe9c8;min-height:70px}
 #lbC small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 #lb .x{position:absolute;top:12px;right:14px;font-size:30px;color:#fff;z-index:2;width:40px;height:40px}
@@ -201,7 +202,7 @@ footer small{display:block;font:11px/1.6 sans-serif;letter-spacing:3px;color:var
 /* ======= ★ 可修改区 ★ ======= */
 var PUSH = {type:"pushplus", key:"f1c8b327536440ec9891eb9fa7505d34"};          // 消息推送（pushplus 的 token）
 var START_DATE = [2026, 12, 11];        // 留灯开张日
-var BGM = ["../bgm1.mp3", "../bgm2.mp3"]; // 背景音乐（放在仓库根目录）
+var BGM = ["/bgm1.mp3", "/bgm2.mp3"]; // 背景音乐（放在仓库根目录）
 
 var GROUPS = [
   {skill:"全技能", note:"语聊 · 三恋 · 其他技能", color:"#f0c482", list:[
@@ -223,13 +224,13 @@ var GROUPS = [
 var ALBUM = [
   {h:"动态冠名卡", cls:"one", items:[["poster","圣诞快乐我的挚爱 · 动态版","点开播放，记得开声音","16/9",0,"video"]]},
   {h:"圣诞快乐我的挚爱 · 静态版", items:[["xmas1","圣诞快乐我的挚爱","静态版 · 一","4/3"],["xmas2","圣诞快乐我的挚爱","静态版 · 二","4/3"]]},
-  {h:"冠名卡", items:[["hunger","HUNGER · 食欲","冠名卡","4/3"],["lost","LOST · 迷失","冠名卡","4/3"],["guanyin","GUANYIN · 观音","古风冠名卡","4/3"],["flower","FLOWER · 夏花","季节限定冠名卡","4/3"],["sea","SEA · 深海","冠名卡","4/3"],["muguet","MUGUET · 铃兰","冠名卡","4/3"],["qianyun","仟云手巧","冠：伴昼 · 被冠：雞腳筋 · 留灯公馆专属出品","4186/1500",2]]},
-  {h:"专属卡", items:[["precious","PRECIOUS · 珍宝","老板专属卡","3/4"],["slot","须知卡"]]},
+  {h:"冠名卡", items:[["hunger","HUNGER · 食欲","冠名卡","4/3"],["lost","LOST · 迷失","冠名卡","4/3"],["guanyin","GUANYIN · 观音","古风冠名卡","4/3"],["flower","FLOWER · 夏花","季节限定冠名卡","4/3"],["sea","SEA · 深海","冠名卡","4/3"],["muguet","MUGUET · 铃兰","冠名卡","4/3"],["qianyun","仟云手巧","冠：伴昼 · 被冠：雞腳筋 · 留灯公馆专属出品","4186/1500",2],["rikuan","满庭芳 · 日冠","伴昼 × 留灯 · 2026.12.12","16/9",2]]},
+  {h:"专属卡", items:[["precious","PRECIOUS · 珍宝","老板专属卡","3/4"],["notice","须知卡 · 伴昼","下单前先看看这张，往下滑看完整内容","3/4",0,"","top"]]},
   {h:"头牌卡 · TOP STAR", more:1, items:[["top12a","TOP STAR · 12 月业绩头牌","伴昼 / NoNo · 夜版","9/16"],["top12b","TOP STAR · 12 月业绩头牌","伴昼 / NoNo · 昼版","9/16"],["star","STAR · 星星","头牌卡 · 每月业绩第一可获得","3/4"]]},
   {h:"派单卡", more:1, items:[["disp_red","派单卡 · 伴昼 · 红","派单专属卡","1/1"],["disp_blue","派单卡 · 伴昼 · 蓝","派单专属卡","1/1"],["tears","TEARS · 眼泪","派单卡 · 首月业绩达 88r 即为你定制","3/4"]]},
   {h:"自介卡", more:1, items:[["unsolved_l","無解設定 Unsolved · 伴昼","自介卡 · 浅色版","3124/1843",2],["unsolved_d","無解設定 Unsolved · 伴昼","自介卡 · 深色版","3124/1843",2],["star_blue","Self-intermiding card · 伴昼","自介卡 · 留灯 club 专属定制","9/16"],["intro","自介卡","入团接到有效单后，私人定制一张","3/4"]]},
   {h:"审核官卡", cls:"one", more:1, items:[["rev_nanyi","审核官卡 · 南意","虚恋","2/1"],["rev_banzhou","审核官卡 · 伴昼","团长 · 全技能","2/1"],["rev_zhuangsui","审核官卡 · 庄随","病恋 / 树洞","2/1"],["rev_chen","审核官卡 · 忱","高管 · 全技能","2/1"],["rev_qingmo","审核官卡 · 清墨","虐恋","2/1"],["rev_youlian","审核官卡 · 犹怜","虐恋","2/1"],["rev_beifang","审核官卡 · 北方","虚恋","2/1"],["rev_zishiyi","审核官卡 · 子十一","病恋","2/1"],["rev_yushengtang","审核官卡 · 羽生堂","病恋","2/1"]]},
-  {h:"高管名片", more:1, items:[["chen","忱 · 高管","有问题可以扫码询问","4/5"]]}
+  {h:"高管 · 美工名片", more:1, items:[["chen","忱 · 高管","有问题可以扫码询问","4/5"],["indi","INDI—虵 · 美工老师","专属工作证 · 加好友请备注来意","1280/1991"]]}
 ];
 /* ============================= */
 
@@ -314,8 +315,8 @@ $("wantCard").onclick=function(){openForm("card")};
 var ITEMS=[];
 (function(){var h="",n=0;ALBUM.forEach(function(s){h+='<div class="'+(s.more?"more":"")+'"><h3>'+esc(s.h)+'</h3><div class="g '+(s.cls||"")+'">';
   s.items.forEach(function(it){if(it[0]=="slot"){h+='<div class="slot">🕯️<span>'+esc(it[1])+' · 虚位以待</span></div>';return}
-    var k=ITEMS.length;ITEMS.push({src:it[0],t:it[1],s:it[2],v:it[5]=="video"});n++;
-    h+='<div class="tl" data-k="'+k+'" style="aspect-ratio:'+it[3]+(it[4]?';grid-column:span 2':'')+'"><img data-src="t/'+it[0]+'.jpg" alt="">'+(it[5]=="video"?'<div class="pl"></div>':'<span>'+esc(it[1])+'</span>')+'</div>'});h+='</div></div>'});
+    var k=ITEMS.length;ITEMS.push({src:it[0],t:it[1],s:it[2],v:it[5]=="video",tall:!!it[6]});n++;
+    h+='<div class="tl" data-k="'+k+'" style="aspect-ratio:'+it[3]+(it[4]?';grid-column:span 2':'')+'"><img data-src="t/'+it[0]+'.jpg" alt=""'+(it[6]?' style="object-position:'+it[6]+'"':'')+'>'+(it[5]=="video"?'<div class="pl"></div>':'<span>'+esc(it[1])+'</span>')+'</div>'});h+='</div></div>'});
   $("al").innerHTML=h;$("alCnt").textContent=n+" 张";
   [].forEach.call(document.querySelectorAll(".tl"),function(t){t.onclick=function(){openLB(ITEMS,+t.getAttribute("data-k"))}})})();
 $("alMore").onclick=function(){var a=$("al");a.classList.toggle("open");this.textContent=a.classList.contains("open")?"收起":"展开全部卡片";lazy()};
@@ -330,7 +331,7 @@ var LB=[],li=0;
 function openLB(list,i){LB=list;li=i;$("lb").classList.add("on");showLB()}
 function showLB(){var it=LB[li],s=$("lbS");s.innerHTML="";
   if(it.v){var v=document.createElement("video");v.src="f/card.mp4";v.poster="f/poster.jpg";v.controls=true;v.loop=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.setAttribute("x5-playsinline","");s.appendChild(v);if(au&&!au.paused){au.pause();$("mBtn").classList.remove("on");$("mTx").textContent="已暂停"}var p=v.play();if(p&&p.catch)p.catch(function(){})}
-  else{var im=new Image();im.src="t/"+it.src+".jpg";s.appendChild(im);var full=new Image();full.onload=function(){im.src=full.src};full.src="f/"+it.src+".jpg"}
+  else{var im=new Image();im.src="t/"+it.src+".jpg";s.appendChild(im);s.className=it.tall?"tall":"";s.scrollTop=0;var full=new Image();full.onload=function(){im.src=full.src};full.src="f/"+it.src+".jpg"}
   $("lbC").innerHTML=esc(it.t)+(it.s?"<small>"+esc(it.s)+"</small>":"")+(it.v?"":"<small>长按图片可保存</small>");
   $("lbP").style.display=$("lbN").style.display=LB.length>1?"":"none"}
 function closeLB(){$("lb").classList.remove("on");$("lbS").innerHTML=""}
