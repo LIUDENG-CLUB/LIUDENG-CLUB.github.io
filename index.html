@@ -316,6 +316,7 @@ canvas.embers{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer
 #lightbox{position:absolute;inset:0;z-index:90;background:rgba(5,3,2,.96);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
 #lightbox.open{opacity:1;pointer-events:auto}
 #lightbox .stage{width:100%;padding:0 6px;display:flex;align-items:center;justify-content:center}
+#lightbox .stage.tall{display:block;height:66vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 30px}#lightbox .stage.tall img{max-height:none;width:100%}
 #lightbox img,#lightbox video{max-width:100%;max-height:66vh;border-radius:8px;box-shadow:0 0 60px rgba(255,150,50,.2)}
 #lightbox .x{position:absolute;top:54px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);font-size:20px;color:#fff}
 #lightbox .cap{position:absolute;bottom:56px;padding:0 20px;left:0;right:0;text-align:center;font-family:var(--serif);color:var(--gold);letter-spacing:3px;font-size:14px}
@@ -382,7 +383,7 @@ canvas.embers{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer
   </div>
 
   <div id="home2">
-    <div id="cardW" class="glass press" data-open="pgAlbum"><div class="lb"><b>冠名卡</b><small>冠名 · 头牌 · 专属卡 · 审核官卡，共 31 张</small></div><span class="pl">▶ 去相册看</span></div>
+    <div id="cardW" class="glass press" data-open="pgAlbum"><div class="lb"><b>冠名卡</b><small>冠名 · 头牌 · 专属卡 · 审核官卡，共 34 张</small></div><span class="pl">▶ 去相册看</span></div>
     <div id="revW" class="glass mini press"><h5>审核官</h5><div id="revList"></div></div>
     <div id="ruleW" class="glass mini press" data-open="pgAbout"><h5>留灯守则</h5><p>不越界，不冷落<br>说好的时间准时上线<br>你的话只留在灯下<br>有事随时找团长</p></div>
     <div id="quoteW" class="glass"><b>今夜也有人，<br>在等你上线。</b><small>LIUDENG CLUB · SINCE 2026.12.11</small></div>
@@ -496,7 +497,7 @@ var START_DATE = [2026, 12, 11];
 /* ===================================================================== */
 
 var A = {bz:"a/bz.jpg", avatar:"a/avatar.jpg", banner:"a/banner.jpg", nanyi:"a/rev_nanyi.jpg", qingmo:"a/rev_qingmo.jpg", chen:"a/rev_chen.jpg", poster:"a/card_poster.jpg"};
-var C={hunger:"a/hunger.jpg",lost:"a/lost.jpg",precious:"a/precious.jpg",guanyin:"a/guanyin.jpg",xmas1:"a/xmas1.jpg",xmas2:"a/xmas2.jpg",tears:"a/tears.jpg",chen:"a/chen.jpg",flower:"a/flower.jpg",sea:"a/sea.jpg",muguet:"a/muguet.jpg",star:"a/star.jpg",intro:"a/intro.jpg",rbz:"a/rev_banzhou.jpg",ryl:"a/rev_youlian.jpg",rzsy:"a/rev_zishiyi.jpg",top12a:"a/top12a.jpg",top12b:"a/top12b.jpg",starb:"a/star_blue.jpg",dred:"a/disp_red.jpg",dblue:"a/disp_blue.jpg",qy:"a/qianyun.jpg",usl:"a/unsolved_l.jpg",usd:"a/unsolved_d.jpg",rbf:"a/rev_beifang.jpg",rysT:"a/rev_yushengtang.jpg",rzs:"a/rev_zhuangsui.jpg"};
+var C={hunger:"a/hunger.jpg",lost:"a/lost.jpg",precious:"a/precious.jpg",guanyin:"a/guanyin.jpg",xmas1:"a/xmas1.jpg",xmas2:"a/xmas2.jpg",tears:"a/tears.jpg",chen:"a/chen.jpg",flower:"a/flower.jpg",sea:"a/sea.jpg",muguet:"a/muguet.jpg",star:"a/star.jpg",intro:"a/intro.jpg",rbz:"a/rev_banzhou.jpg",ryl:"a/rev_youlian.jpg",rzsy:"a/rev_zishiyi.jpg",top12a:"a/top12a.jpg",top12b:"a/top12b.jpg",starb:"a/star_blue.jpg",dred:"a/disp_red.jpg",dblue:"a/disp_blue.jpg",qy:"a/qianyun.jpg",usl:"a/unsolved_l.jpg",usd:"a/unsolved_d.jpg",rbf:"a/rev_beifang.jpg",rysT:"a/rev_yushengtang.jpg",rzs:"a/rev_zhuangsui.jpg",rk:"a/rikuan.jpg",notice:"a/notice.jpg",indi:"a/indi.jpg"};
 var VIDEO_B64 = "a/card.mp4";
 
 function $(id){return document.getElementById(id)}
@@ -624,11 +625,11 @@ var N={
  service:{say:["光遇里你想做的事，基本都能陪～","跑图收集、季节任务、带新人认路、遛圈飞行、合照打卡、演奏陪听、挂机夜聊……","也有人只是想有人陪着，在雨林听一会儿雨。这样也可以。","我们不赶时间，一切按你的节奏来。"],opts:[["怎么找人陪我？","how"],["陪玩都有谁？","who"],["有什么规矩吗","rules"]]},
  how:{say:RECRUIT_HOW||["很简单，三步：","① 在桌面的「选择陪玩」里看看大家，挑一个合眼缘的\n② 来找我或客服报名字，说说想玩什么、什么时候有空\n③ 我们帮你对好时间，到点就有人上线接你","拿不准选谁也没关系，跟我说说你的喜好，我帮你挑。",IMG_CARD("选择陪玩","看看今晚谁的灯亮着","avatar","pick")],opts:[["陪玩都有谁？","who"],["有什么规矩吗","rules"],["好，我去看看","bye_pick"]]},
  who:{say:RECRUIT_WHO||["现在团里的陪玩，就是这九位审核官～","我和忱什么都能陪，语聊、三恋、其他技能都行。\n想玩虐恋，找清墨、犹怜\n病恋，找庄随、子十一、羽生堂\n虚恋，找南意、北方","桌面右下角的「选择陪玩」点开，就能看到每个人。","不知道挑谁的话，按旁边的 ↻，让灯替你选。",IMG_CARD("选择陪玩","今晚在线的守灯人都在这里","avatar","pick")],opts:[["审核官是做什么的？","review"],["怎么找人陪我？","how"],["冠名卡是什么？","namecard"]]},
- review:{say:["审核官是团里专门把关的人。","每个想加入留灯的守灯人，都要先过审核官这一关：聊天、试玩，看人品，也看耐心。","现在一共九位审核官：","我和忱审核所有技能，语聊、三恋和其他技能都归我们俩。\n虐恋：清墨、犹怜\n病恋：庄随、子十一、羽生堂\n虚恋：南意、北方","我、忱、清墨、犹怜、子十一、南意的审核官卡都放进相册了，其他几位的还在做，你先去看看。",IMG_CARD("审核官卡 · 六张","伴昼 / 忱 / 清墨 / 犹怜 / 子十一 / 南意","nanyi","album","留灯 · 相册")],opts:[["冠名卡是什么？","namecard"],["审核难吗？","hard"],["我想加入你们","join"]]},
- namecard:{say:["冠名卡是我们给团里的人、也给重要的人做的专属卡片。","每一张都是美工一点点做出来的：食欲、迷失、观音、深海、铃兰，还有季节限定的夏花。","团里还有几种专属卡：老板的「珍宝」，每月业绩第一的头牌卡「星星」，派单卡「眼泪」，还有接到有效单后私人定制的自介卡。","圣诞那张「圣诞快乐我的挚爱」有动态版，记得开声音看。",IMG_CARD("留灯冠名卡 · 31 张","食欲 / 迷失 / 观音 / 深海 / 铃兰…","poster","album","留灯 · 相册"),"后面还会一张张补上，相册里给大家留好了位置。"],opts:[["我也想要一张","wantcard"],["陪玩都有谁？","who"],["换个话题","menu"]]},
+ review:{say:["审核官是团里专门把关的人。","每个想加入留灯的守灯人，都要先过审核官这一关：聊天、试玩，看人品，也看耐心。","现在一共九位审核官：","我和忱审核所有技能，语聊、三恋和其他技能都归我们俩。\n虐恋：清墨、犹怜\n病恋：庄随、子十一、羽生堂\n虚恋：南意、北方","九位审核官的审核官卡都放进相册了，按颜色排好了，你去看看哪张最合眼缘。",IMG_CARD("审核官卡 · 九张","伴昼 / 忱 / 清墨 / 犹怜 / 庄随 / 子十一 / 羽生堂 / 南意 / 北方","nanyi","album","留灯 · 相册")],opts:[["冠名卡是什么？","namecard"],["审核难吗？","hard"],["我想加入你们","join"]]},
+ namecard:{say:["冠名卡是我们给团里的人、也给重要的人做的专属卡片。","每一张都是美工一点点做出来的：食欲、迷失、观音、深海、铃兰，还有季节限定的夏花。","团里还有几种专属卡：老板的「珍宝」，每月业绩第一的头牌卡「星星」，派单卡「眼泪」，还有接到有效单后私人定制的自介卡。","圣诞那张「圣诞快乐我的挚爱」有动态版，记得开声音看。",IMG_CARD("留灯冠名卡 · 34 张","食欲 / 迷失 / 观音 / 深海 / 铃兰…","poster","album","留灯 · 相册"),"后面还会一张张补上，相册里给大家留好了位置。"],opts:[["我也想要一张","wantcard"],["陪玩都有谁？","who"],["换个话题","menu"]]},
  wantcard:{say:["哈哈可以呀～","在下面留个微信号，我加你，帮你对接美工，聊聊你想要什么样子的。"],opts:[]},
  join:{say:["欢迎呀！","我们管自己叫「守灯人」，就是替别人把灯留着的人。","加入的流程是这样的：\n① 先找我报名\n② 和审核官聊一聊、试玩一局\n③ 通过之后，正式挂灯","技术不用多好，我最看重的是耐心、靠谱，还有愿意好好对待每一个来找你的人。","想好了就在这里跟我说「报名」，我看到就回你。"],opts:[["审核难吗？","hard"],["有什么规矩吗","rules"],["报名","signup"]]},
- signup:{say:["收到！已经帮你记下啦 ✍️","在下面留个微信号，我看到就加你，带你去见审核官。","等的时候可以先去相册看看审核官们，提前认识一下～",IMG_CARD("审核官卡","伴昼 / 忱 / 清墨 / 犹怜 / 子十一 / 南意","qingmo","album","留灯 · 相册")],opts:[]},
+ signup:{say:["收到！已经帮你记下啦 ✍️","在下面留个微信号，我看到就加你，带你去见审核官。","等的时候可以先去相册看看审核官们，提前认识一下～",IMG_CARD("审核官卡 · 九张","伴昼 / 忱 / 清墨 / 犹怜 / 庄随 / 子十一 / 羽生堂 / 南意 / 北方","qingmo","album","留灯 · 相册")],opts:[]},
  hard:{say:["不难，审核官不会故意为难人。","就是看看你是不是真心想做这件事。","真心的话，聊几句都看得出来。"],opts:[["我想加入你们","join"],["有什么规矩吗","rules"]]},
  rules:{say:["规矩不多，但每一条都要守：","· 尊重每一位客人，不越界，不冷落\n· 说好的时间准时上线，有事提前说\n· 你说的话只留在这盏灯下，不外传\n· 遇到任何不舒服，直接来找我，我来处理","在留灯，你永远可以找团长。"],opts:[["怎么找人陪我？","how"],["我想加入你们","join"]]},
  night:{say:["那就先别急着睡。","要不要听首歌？我在「音乐」里放了两首，都是我喜欢的。",IMG_CARD("伴昼的唱片架","恶魔的爱 · Time Machine","avatar","music","留灯 · 音乐"),"或者就在这儿跟我说说话，我在。"],opts:[["今天有点累","tired"],["好，我去听歌","bye_music"],["换个话题","menu"]]},
@@ -680,25 +681,26 @@ var SECTIONS=[
    {src:C.flower,title:"FLOWER · 夏花",sub:"季节限定冠名卡",ar:"4/3",tag:"FLOWER 夏花 · 季节限定"},
    {src:C.sea,title:"SEA · 深海",sub:"冠名卡",ar:"4/3",tag:"SEA 深海"},
    {src:C.muguet,title:"MUGUET · 铃兰",sub:"冠名卡",ar:"4/3",tag:"MUGUET 铃兰"}]},
- {h:"冠名卡 · 新作",cls:"g2",items:[{src:C.qy,title:"仟云手巧 · 冠名卡",sub:"冠：伴昼 · 被冠：雞腳筋 · 留灯公馆专属出品 · 2026/12/13",ar:"4186/1500",tag:"仟云手巧 · 冠名卡"}]},
+ {h:"冠名卡 · 新作",cls:"g2",items:[{src:C.qy,title:"仟云手巧 · 冠名卡",sub:"冠：伴昼 · 被冠：雞腳筋 · 留灯公馆专属出品 · 2026/12/13",ar:"4186/1500",tag:"仟云手巧 · 冠名卡"},{src:C.rk,title:"满庭芳 · 日冠",sub:"伴昼 × 留灯 · 2026.12.12",ar:"16/9",tag:"满庭芳 · 日冠"}]},
  {h:"专属卡",cls:"g2c",items:[
    {src:C.precious,title:"PRECIOUS · 珍宝",sub:"老板专属板卡",ar:"3/4",tag:"PRECIOUS 珍宝 · 老板卡"},
-   {slot:"须知卡",ar:"3/4"}]},
- {h:"头牌卡 · TOP STAR",cls:"g2c",items:[{src:C.top12a,title:"TOP STAR · 12 月业绩头牌",sub:"伴昼 / NoNo · 夜版",ar:"9/16",tag:"12月头牌 · 夜"},{src:C.top12b,title:"TOP STAR · 12 月业绩头牌",sub:"伴昼 / NoNo · 昼版",ar:"9/16",tag:"12月头牌 · 昼"},{src:C.starb,title:"头牌卡 · 伴昼",sub:"留灯 club 专属定制",ar:"9/16",tag:"伴昼 · 头牌卡"},
+   {src:C.notice,title:"须知卡 · 伴昼",sub:"下单前先看看这张，往下滑可以看完整内容",ar:"3/4",pos:"top",tag:"须知卡"}]},
+ {h:"头牌卡 · TOP STAR",cls:"g2c",items:[{src:C.top12a,title:"TOP STAR · 12 月业绩头牌",sub:"伴昼 / NoNo · 夜版",ar:"9/16",tag:"12月头牌 · 夜"},{src:C.top12b,title:"TOP STAR · 12 月业绩头牌",sub:"伴昼 / NoNo · 昼版",ar:"9/16",tag:"12月头牌 · 昼"},
    {src:C.star,title:"STAR · 星星",sub:"头牌卡 · 每月业绩第一可获得",ar:"3/4",tag:"STAR 星星 · 头牌卡"}]},
  {h:"派单卡 · Dispatch card",cls:"g2c",items:[{src:C.dred,title:"派单卡 · 伴昼 · 红",sub:"派单专属卡",ar:"1/1",tag:"伴昼 · 派单卡 · 红"},{src:C.dblue,title:"派单卡 · 伴昼 · 蓝",sub:"派单专属卡",ar:"1/1",tag:"伴昼 · 派单卡 · 蓝"},
    {src:C.tears,title:"TEARS · 眼泪",sub:"派单卡 · 入团做派单，首月业绩达 88r 即为你定制",ar:"3/4",tag:"TEARS 眼泪 · 派单卡"}]},
  {h:"自介卡",cls:"g2c",items:[{src:C.usl,title:"無解設定 Unsolved · 伴昼",sub:"自介卡 · 浅色版",ar:"3124/1843",span:2,tag:"無解設定 · 伴昼 · 浅"},{src:C.usd,title:"無解設定 Unsolved · 伴昼",sub:"自介卡 · 深色版",ar:"3124/1843",span:2,tag:"無解設定 · 伴昼 · 深"},
+   {src:C.starb,title:"Self-intermiding card · 伴昼",sub:"自介卡 · 留灯 club 专属定制",ar:"9/16",tag:"伴昼 · 自介卡 · 蓝"},
    {src:C.intro,title:"自介卡",sub:"入团接到有效单后，私人定制一张",ar:"3/4",tag:"自介卡"}]},
  {h:"审核官卡",cls:"g2",items:[{src:A.nanyi,title:"审核官卡 · 南意",sub:"虚恋审核官",ar:"2/1",tag:"南意 · 虚恋"},{src:C.rbz,title:"审核官卡 · 伴昼",sub:"团长 · 全技能审核官",ar:"2/1",tag:"伴昼 · 全部"},{src:C.rzs,title:"审核官卡 · 庄随",sub:"病恋 / 树洞审核官",ar:"2/1",tag:"庄随 · 病恋/树洞"},{src:A.chen,title:"审核官卡 · 忱",sub:"高管 · 全技能审核官",ar:"2/1",tag:"忱 · 全部"},{src:A.qingmo,title:"审核官卡 · 清墨",sub:"虐恋审核官",ar:"2/1",tag:"清墨 · 虐恋"},{src:C.ryl,title:"审核官卡 · 犹怜",sub:"虐恋审核官",ar:"2/1",tag:"犹怜 · 虐恋"},{src:C.rbf,title:"审核官卡 · 北方",sub:"虚恋审核官",ar:"2/1",tag:"北方 · 虚恋"},{src:C.rzsy,title:"审核官卡 · 子十一",sub:"病恋审核官",ar:"2/1",tag:"子十一 · 病恋"},{src:C.rysT,title:"审核官卡 · 羽生堂",sub:"病恋审核官",ar:"2/1",tag:"羽生堂 · 病恋"}]},
- {h:"高管名片",cls:"g2c",items:[{src:C.chen,title:"忱 · 高管",sub:"有问题可以扫码询问",ar:"4/5",tag:"忱 · 扫码询问"}]}
+ {h:"高管 · 美工名片",cls:"g2c",items:[{src:C.chen,title:"忱 · 高管",sub:"有问题可以扫码询问",ar:"4/5",tag:"忱 · 扫码询问"},{src:C.indi,title:"INDI—虵 · 美工老师",sub:"专属工作证 · 加好友请备注来意",ar:"1280/1991",tag:"INDI—虵 · 美工"}]}
 ];
 function buildAlbum(){ITEMS=[];SECTIONS.forEach(function(s){s.items.forEach(function(it){if(it.slot)return;if(!it.type)it.type="img";ITEMS.push(it)})});
   MORE_CARDS.forEach(function(c){ITEMS.push({type:"img",src:c.src,title:c.title||"冠名卡",sub:c.sub||"",ar:"1/1",more:1})});
   var h='<h1>冠名卡</h1><div class="cnt">'+ITEMS.length+' 张 · 留灯电竞</div>',k=0;
   SECTIONS.forEach(function(s){h+='<h4>'+s.h+'</h4><div class="'+s.cls+'">';s.items.forEach(function(it){
     if(it.slot){h+='<div class="slot" style="aspect-ratio:'+it.ar+'"><svg viewBox="0 0 22 28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 1v3M7 4h8l1.5 3h-11z"/><rect x="5.5" y="7" width="11" height="15" rx="3"/><path d="M8 26h6"/></svg>'+esc(it.slot)+' · 虚位以待</div>';return}
-    h+='<div class="tile" style="aspect-ratio:'+it.ar+(it.span?';grid-column:span '+it.span:'')+'" data-k="'+k+'"><img src="'+(it.type=="video"?A.poster:it.src)+'" alt="" loading="lazy"><span class="tag">'+esc(it.tag)+'</span>'+(it.type=="video"?'<span class="play">▶ 0:17</span>':'')+'</div>';k++});h+='</div>'});
+    h+='<div class="tile" style="aspect-ratio:'+it.ar+(it.span?';grid-column:span '+it.span:'')+'" data-k="'+k+'"><img src="'+(it.type=="video"?A.poster:it.src)+'" alt="" loading="lazy"'+(it.pos?' style="object-position:'+it.pos+'"':'')+'><span class="tag">'+esc(it.tag)+'</span>'+(it.type=="video"?'<span class="play">▶ 0:17</span>':'')+'</div>';k++});h+='</div>'});
   h+='<h4>更多冠名卡</h4><div class="g3">';
   for(var i=k;i<ITEMS.length;i++)h+='<div class="tile" style="aspect-ratio:1/1" data-k="'+i+'"><img src="'+esc(ITEMS[i].src)+'" alt=""></div>';
   for(i=0;i<EMPTY_SLOTS;i++)h+='<div class="slot"><svg viewBox="0 0 22 28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 1v3M7 4h8l1.5 3h-11z"/><rect x="5.5" y="7" width="11" height="15" rx="3"/><path d="M8 26h6"/></svg>虚位以待</div>';
@@ -711,6 +713,7 @@ function showLB(){var it=LB.list[LB.i],s=$("lbStage");s.innerHTML="";var multi=L
   if(it.type=="video"){if(!VIDEO_URL)VIDEO_URL=VIDEO_B64.length<300?VIDEO_B64:b64ToUrl(VIDEO_B64,"video/mp4");var v=document.createElement("video");v.src=VIDEO_URL;v.poster=A.poster;v.controls=true;v.loop=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");s.appendChild(v);
     pauseBgmForVideo();var p=v.play();if(p&&p.catch)p.catch(function(){})}
   else{var im=new Image();im.src=it.src;s.appendChild(im)}
+  s.className="stage"+(it.pos?" tall":"");s.scrollTop=0;
   $("lbCap").innerHTML=esc(it.title||"")+(it.sub?'<small style="display:block;font-family:var(--sans);letter-spacing:1px;font-size:12px;color:rgba(246,234,216,.7);margin-top:6px">'+esc(it.sub)+'</small>':"")}
 function closeLB(){$("lightbox").classList.remove("open");$("lbStage").innerHTML="";resumeBgm()}
 $("lbX").onclick=closeLB;$("lightbox").onclick=function(e){if(e.target==this||e.target.id=="lbStage")closeLB()};
